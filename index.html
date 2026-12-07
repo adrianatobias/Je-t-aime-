@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>NEÓN//MEMORIA — Archivo privado</title>
+<meta name="claude:search" content="A private cyberpunk-style gift page with a password screen, a hero banner, three illustrated memories that each open with a message, a letter that deciphers when tapped and a Spotify player. Dark purple with yellow, pink and cyan neon." />
+<meta name="theme-color" content="#100d1c" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 4h14l6 6v18H6z' fill='%23f7ee0b'/%3E%3C/svg%3E" />
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;700&family=Share+Tech+Mono&family=Noto+Sans+KR:wght@400;700;900&family=Tektur:wght@500;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="reticle" id="reticle"></div>
+
+<main id="gate" class="gate">
+  <form id="gate-form" class="panel gate-panel" autocomplete="off">
+    <div class="between"><span class="tag y">ZONA RESTRINGIDA</span><span id="tries" class="mono dim">NODO 07 · SIN INTENTOS</span></div>
+    <h1 class="logo-big">여기서 당신을 기다릴게요</h1>
+    <p class="lead">Archivo privado. Introduce la clave para entrar.</p>
+    <pre id="term" class="term"></pre>
+    <label class="mono dim" for="pass">CLAVE DE ACCESO</label>
+    <div class="field">
+      <input id="pass" type="password" maxlength="20" autocomplete="off" />
+      <button type="button" id="eye" aria-label="Mostrar u ocultar clave"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+    </div>
+    <div id="meter" class="meter"></div>
+    <p id="gate-error" class="error mono" role="alert"></p>
+    <button class="btn wide" type="submit">DESBLOQUEAR →</button>
+  </form>
+</main>
+
+<div id="granted" class="granted" hidden><h1>ACCESO CONCEDIDO</h1></div>
+
+<div id="site" hidden>
+  <header class="top">
+    <a class="brand" href="#inicio"><i class="doc"></i>NEÓN <em>//</em> MEMORIA</a>
+    <nav>
+      <a href="#memorias"><b>01</b> MEMORIAS</a>
+      <a href="#carta"><b>02</b> CARTA</a>
+      <a href="#frecuencia"><b>03</b> FRECUENCIA</a>
+    </nav>
+    <div class="tools"><span id="clock" class="mono y"></span><span class="sw"><i></i><i></i><i></i></span><button id="logout" class="ghost">SALIR</button></div>
+  </header>
+
+  <section id="inicio" class="hero">
+    <div class="status"><span class="tag c">ACCESO CONCEDIDO</span><span id="session" class="mono dim"></span></div>
+    <h1 class="hero-title">당신은 <span class="hl">내 삶의 기쁨</span>입니다.</h1>
+    <p class="lead">Quiero que te lleves una parte de mi corazón contigo, para que no te sientas solo en los momentos difíciles.</p>
+    <div class="actions"><a class="btn" href="#memorias">ABRIR REGALO</a><a class="btn ghost-btn" href="#frecuencia">SINTONIZAR</a></div>
+    <dl class="stats mono">
+      <div><dt>LAT</dt><dd>35.6762</dd></div><div><dt>LON</dt><dd>139.6503</dd></div>
+      <div><dt>HUMEDAD</dt><dd>91%</dd></div><div><dt>LLUVIA</dt><dd>persistente</dd></div>
+    </dl>
+  </section>
+
+  <section id="memorias" class="wrap">
+    <div class="sec-head"><span class="num">01 / 02</span><div><h2>나는 너를 진심으로 사랑해</h2><p class="dim">No importa cuántas veces te repita que te quiero. siempre te querré mucho más que eso.</p></div></div>
+    <div class="grid2">
+      <div>
+        <div class="between mono"><span class="y" id="counter"></span></div>
+        <div class="stage" id="stage"><span class="tag p" id="stage-tag">ARCHIVO</span><img id="stage-img" alt="" />
+          <div class="capbar mono">▸ Toca la imagen para ampliarla y leer su texto</div></div>
+        <div class="thumbs" id="thumbs"></div>
+      </div>
+      <article id="carta" class="letter">
+        <div class="lt-bar mono"><span>MENSAJE // PRIORIDAD ALTA</span></div>
+        <div class="lt-body"><div id="lt-text"></div>
+          <div id="cta" class="cta"><button id="decipher" class="btn">DESCIFRAR CARTA</button><span id="bytes" class="mono dim"></span></div></div>
+        <button id="recipher" class="mono link" hidden>↺ volver a cifrar</button>
+      </article>
+    </div>
+  </section>
+
+  <section id="frecuencia" class="wrap">
+    <div class="sec-head"><span class="num">03</span><div><h2 class="glitch" data-text="Frecuencia compartida">Frecuencia compartida</h2><p class="dim">La banda sonora de este archivo. Dale play y deja que la ciudad suene de fondo.</p></div></div>
+    <div class="grid2 f">
+      <div class="panel freq">
+        <div class="big"><span id="freq">88.7</span><small class="mono dim">MHz</small></div>
+        <div class="eq" id="eq"></div>
+        <label class="mono dim" for="tune">SINTONÍA</label>
+        <input id="tune" type="range" min="87.5" max="108" step="0.1" value="88.7" />
+        <button id="viz" class="ghost">PAUSAR VISUALIZADOR</button>
+        <hr />
+        <form id="sp-form"><label class="mono dim" for="sp">ENLACE DE SPOTIFY</label>
+          <div class="row"><input id="sp" placeholder="https://open.spotify.com/playlist/…" /><button class="btn" type="submit">SINTONIZAR</button></div></form>
+        <p id="sp-msg" class="mono dim small">Funciona con playlists, álbumes, canciones o podcasts.</p>
+      </div>
+      <div class="signal" id="signal">
+        <div class="empty"><div class="radar"></div><h3>Sin señal</h3><p class="dim">Abre Spotify, pulsa <b>Compartir → Copiar enlace</b> en tu playlist y pégalo a la izquierda.</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="lb" class="lb" hidden>
+  <button class="lb-x" id="lb-x" aria-label="Cerrar">×</button>
+  <button class="lb-n prev" id="lb-prev" aria-label="Anterior">‹</button>
+  <figure><img id="lb-img" alt="" /><figcaption><span class="mono y" id="lb-n"></span><p id="lb-cap"></p></figcaption></figure>
+  <button class="lb-n next" id="lb-next" aria-label="Siguiente">›</button>
+</div>
+<script src="datos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
